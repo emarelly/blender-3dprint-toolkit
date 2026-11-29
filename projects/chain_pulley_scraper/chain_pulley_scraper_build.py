@@ -9,7 +9,6 @@ Run in Blender (Scripting > Open > Run Script; Text > Reload if you edited the f
     python run_blender.py projects/chain_pulley_scraper/chain_pulley_scraper_build.py
 """
 
-import math
 import os
 import sys
 
@@ -117,39 +116,9 @@ u.setup_units_mm()
 u.use_collection(COLL_NAME, clear=True)
 
 
-# ---------------------------------------------------------------- local helper (utils_3d has no rounded polygon)
-def rounded_polygon(corners, segs):
-    """corners = [(x, y, r), ...] counter-clockwise; returns the outline with each corner replaced by an arc."""
-    out = []
-    n = len(corners)
-    for i in range(n):
-        ax, ay, _ = corners[(i - 1) % n]
-        bx, by, r = corners[i]
-        cx, cy, _ = corners[(i + 1) % n]
-        v1 = (ax - bx, ay - by)
-        v2 = (cx - bx, cy - by)
-        l1, l2 = math.hypot(*v1), math.hypot(*v2)
-        v1 = (v1[0] / l1, v1[1] / l1)
-        v2 = (v2[0] / l2, v2[1] / l2)
-        th = math.acos(v1[0] * v2[0] + v1[1] * v2[1])
-        d = r / math.tan(th / 2)
-        p1 = (bx + v1[0] * d, by + v1[1] * d)
-        p2 = (bx + v2[0] * d, by + v2[1] * d)
-        bis = (v1[0] + v2[0], v1[1] + v2[1])
-        lb = math.hypot(*bis)
-        cen = (bx + bis[0] / lb * r / math.sin(th / 2), by + bis[1] / lb * r / math.sin(th / 2))
-        a1 = math.atan2(p1[1] - cen[1], p1[0] - cen[0])
-        a2 = math.atan2(p2[1] - cen[1], p2[0] - cen[0])
-        da = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi      # shortest signed sweep
-        for k in range(segs + 1):
-            a = a1 + da * k / segs
-            out.append((cen[0] + r * math.cos(a), cen[1] + r * math.sin(a)))
-    return out
-
-
 # ---------------------------------------------------------------- PART: ChainScraper
 Z_TOP = T_RIM if RIM else T_PLATE
-outline = rounded_polygon([(-W_WIDE / 2, 0.0, R_WIDE), (W_WIDE / 2, 0.0, R_WIDE),
+outline = u.rounded_polygon([(-W_WIDE / 2, 0.0, R_WIDE), (W_WIDE / 2, 0.0, R_WIDE),
                            (W_TIP / 2, LEN, R_TIP), (-W_TIP / 2, LEN, R_TIP)], ARC_SEGS)
 scraper = u.make_prism(OBJ_NAME, outline, 'Z', 0.0, Z_TOP)
 u.round_edges(scraper, BED_CHAMFER, 'BOTTOM', segments=1)      # elephant-foot chamfer (1 segment = chamfer)

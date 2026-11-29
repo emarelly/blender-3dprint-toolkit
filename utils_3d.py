@@ -17,26 +17,63 @@ Typical use inside a Blender script:
     u.print_report([body, boss])
     u.export_all(basename="my_design")                 # .blend copy + STLs
 
-Sections
-    1. Scene / collection setup (collections, show-only / frame view, script folder)
-    2. Primitive builders (box, cylinder, frustum, slot, stadium profile, prism along any axis,
-       revolved profile, revolved ring with a hole)
-    3. Modifier wrappers (bevel, boolean, array, solidify, multi-radius edge rounding) -- always
-       applied/baked
-    4. Print-oriented feature builders (hollow box, boss, holes, countersink, lid lip, finger notch...)
-    5. Layout helpers (grid / line / circle / mirror positions)
-    6. Transforms (move, rotate, flip, drop to bed, arrange, join, duplicate)
-    7. Inspection (bounding box, manifold check, print report)
-    8. Export / save (STL clean-up, STL, 3MF, .blend)
-    9. Tolerances, screw/insert tables, Params
-   10. Screw / insert / nut / magnet features, printed threads (threaded tubes, thread specs)
-   11. Snap fits, vents, text
-   12. Print-quality checks (min wall, overhang, bed fit, overlaps incl. pose sweeps,
-       orientation, split)
+Contents (search for the numbered banner, e.g. `# 4. PRINT-ORIENTED`, to jump to a section;
+public functions per section, in file order)
+
+   1. Scene / collection setup
+      setup_units_mm, use_collection, clear_collection, delete_object, unique_name,
+      link_only, show_only_collection, frame_all, script_dir
+
+   2. Primitive builders
+      make_box, make_box_centered, make_frustum_between, make_cylinder_between,
+      make_cylinder, make_cone, stadium_profile, rounded_polygon, make_prism,
+      make_rounded_prism, make_slot, make_revolved, make_revolved_ring
+
+   3. Modifier wrappers
+      apply_modifier, apply_all_modifiers, apply_bevel, round_edges, round_edges_multi,
+      make_rounded_box, boolean_apply, boolean_diff_apply, boolean_union_apply,
+      boolean_intersect_apply, cut_objects, fuse_copies, apply_array, apply_solidify
+
+   4. Print-oriented feature builders
+      make_bore_cutter, make_boss, make_hollow_box, cut_cylinders, cut_boxes, cut_slots,
+      make_countersink_cutter, make_counterbore_cutter, make_wire_cutter, add_pcb_supports,
+      make_lid_lip, chord_radius, cut_finger_notch
+
+   5. Layout helpers
+      grid_positions, linear_positions, polar_positions, mirror_positions
+
+   6. Transforms
+      translate_objects, rotate_objects, flip_objects, group_bbox, group_bbox_center,
+      drop_to_bed, arrange_in_row, join_objects, duplicate_object
+
+   7. Inspection
+      check_manifold, print_report
+
+   8. Export / save
+      default_output_dir, safe_filename, clean_for_stl, export_stl, export_stl_per_object,
+      save_blend, export_all, export_3mf
+
+   9. Tolerances, screw / insert tables, parameters
+      screw_spec, clearance, Params
+
+  10. Screw / insert / nut / magnet features
+      make_screw_boss, make_screw_hole_cutter, make_nut_trap_cutter,
+      make_magnet_pocket_cutter, thread_form_round, thread_form_iso, thread_spec,
+      thread_radii, thread_z_steps, make_ring_tube, make_threaded_tube
+
+  11. Snap fits, vents, text
+      make_prism_xz, make_snap_hook, make_snap_catch_cutter, cut_vent_slots, cut_hex_vents,
+      make_text, engrave_text, emboss_text
+
+  12. Print-quality checks
+      min_wall_thickness, overhang_report, check_bed_fit, split_object, overlap_volume,
+      overlap_at_offsets, overlap_at_rotations, find_overlaps, orient_flat_face_down
 
 Primitives are built with bmesh (no bpy.ops, no selection/context needed), and each
 object's origin is placed at its geometric centre, like Blender's own primitives.
 """
+
+__version__ = "1.1.0"   # bump on any change that alters geometry or a default; see tests/regress_utils.py
 
 import math
 import os
@@ -272,6 +309,47 @@ def stadium_profile(p0, p1, width, arc_segments=12):
     return pts
 
 
+def rounded_polygon(corners, segs=12):
+    """2D outline of a polygon with rounded corners. corners = [(x, y, r), ...] in order (either
+    winding); r is the corner radius (0 keeps a sharp corner), segs = segments per rounded
+    corner. Each arc is tangent to its two edges, so r must fit: r / tan(angle / 2) must be
+    shorter than both neighbouring edges. Returns [(x, y), ...] for make_prism, e.g. a tag
+    55 long, 40 wide at the base, 12 wide at the tip:
+    rounded_polygon([(-20, 0, 6), (20, 0, 6), (6, 55, 2), (-6, 55, 2)])."""
+    out = []
+    n = len(corners)
+    for i in range(n):
+        ax, ay = corners[(i - 1) % n][:2]
+        bx, by, r = corners[i]
+        cx, cy = corners[(i + 1) % n][:2]
+        if r <= 0:
+            out.append((bx, by))
+            continue
+        v1 = (ax - bx, ay - by)
+        v2 = (cx - bx, cy - by)
+        l1, l2 = math.hypot(*v1), math.hypot(*v2)
+        v1 = (v1[0] / l1, v1[1] / l1)
+        v2 = (v2[0] / l2, v2[1] / l2)
+        th = math.acos(max(-1.0, min(1.0, v1[0] * v2[0] + v1[1] * v2[1])))     # interior angle
+        d = r / math.tan(th / 2)                                               # tangent length
+        if d > min(l1, l2) + 1e-9:
+            raise ValueError(f"rounded_polygon: radius {r} does not fit corner {i} (tangent length {d:.2f} "
+                             f"> edge {min(l1, l2):.2f})")
+        p1 = (bx + v1[0] * d, by + v1[1] * d)
+        p2 = (bx + v2[0] * d, by + v2[1] * d)
+        bis = (v1[0] + v2[0], v1[1] + v2[1])
+        lb = math.hypot(*bis)
+        k = r / math.sin(th / 2) / lb
+        cen = (bx + bis[0] * k, by + bis[1] * k)
+        a1 = math.atan2(p1[1] - cen[1], p1[0] - cen[0])
+        a2 = math.atan2(p2[1] - cen[1], p2[0] - cen[0])
+        da = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi                     # shortest signed sweep
+        for j in range(segs + 1):
+            a = a1 + da * j / segs
+            out.append((cen[0] + r * math.cos(a), cen[1] + r * math.sin(a)))
+    return out
+
+
 def make_prism(name, pts, axis, lo, hi, location=(0, 0, 0), coll=None):
     """Extrude a closed 2D polygon along a world axis from lo to hi.
     pts are given in the two OTHER axes in XYZ order: axis 'X' -> (y, z), 'Y' -> (x, z),
@@ -294,6 +372,13 @@ def make_prism(name, pts, axis, lo, hi, location=(0, 0, 0), coll=None):
     bm.faces.new(front)
     bm.faces.new(list(reversed(back)))
     return _new_object(name, bm, location, coll)
+
+
+def make_rounded_prism(name, corners, axis, lo, hi, segs=12, location=(0, 0, 0), coll=None):
+    """make_prism of a polygon with rounded corners (see rounded_polygon): a flat plate, tag or
+    bracket outline extruded along `axis` from lo to hi. corners = [(x, y, r), ...]; for axis
+    'Z' the coordinates are (x, y), see make_prism for the other axes."""
+    return make_prism(name, rounded_polygon(corners, segs), axis, lo, hi, location, coll)
 
 
 def make_slot(name, p0, p1, width, z_min, z_max, arc_segments=12, coll=None):
@@ -1460,6 +1545,16 @@ def make_text(name, text, size=5.0, depth=1.0, x=0.0, y=0.0, z=0.0, align='CENTE
     me = bpy.data.meshes.new_from_object(tmp.evaluated_get(deps), depsgraph=deps)
     bpy.data.objects.remove(tmp, do_unlink=True)
     bpy.data.curves.remove(cu)
+    # The converted font mesh has separate front cap, back cap and side walls (duplicate vertices
+    # along every outline), i.e. hundreds of open edges. Weld them so each glyph is a closed solid.
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
     obj = bpy.data.objects.new(unique_name(name), me)
     obj.location = (x, y, z + depth / 2.0)
     obj.rotation_euler.z = math.radians(rot_deg)

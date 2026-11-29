@@ -1,0 +1,1769 @@
+{
+ "cases": {
+  "checks": {
+   "bed_fit": {
+    "bed": [
+     220,
+     220,
+     250
+    ],
+    "fits": true,
+    "size": [
+     30.0,
+     20.0,
+     10.0
+    ]
+   },
+   "bed_nofit": {
+    "bed": [
+     220,
+     220,
+     250
+    ],
+    "fits": false,
+    "size": [
+     300.0,
+     10.0,
+     10.0
+    ]
+   },
+   "find_overlaps": [
+    [
+     "rt_chec_fixed",
+     "rt_chec_moving",
+     100.0
+    ],
+    [
+     "rt_chec_fixed",
+     "rt_chec_plate",
+     120.0
+    ],
+    [
+     "rt_chec_moving",
+     "rt_chec_plate",
+     120.0
+    ]
+   ],
+   "min_wall_plate": 1.2,
+   "orient": {
+    "face_area_mm2": 200.0,
+    "normal": [
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "overhang": {
+     "area_mm2": 0.0,
+     "faces": 0,
+     "fraction": 0.0
+    }
+   },
+   "oriented": {
+    "bbox_max": [
+     20.0,
+     4.0,
+     2.0
+    ],
+    "bbox_min": [
+     0.0,
+     -6.0,
+     0.0
+    ],
+    "faces": 6,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 8,
+    "volume": 400.0
+   },
+   "overhang_shelf": {
+    "area_mm2": 100.0,
+    "faces": 2,
+    "fraction": 0.119
+   },
+   "overlap": 100.0,
+   "overlap_offsets": {
+    "(-2, 0, 0)": 300.0,
+    "(0, 0, 0)": 100.0,
+    "(1, 0, 0)": 0.0
+   },
+   "overlap_rotations": {
+    "0": 100.0,
+    "45": 132.208,
+    "90": 0.0
+   },
+   "split_A": {
+    "bbox_max": [
+     155.0,
+     10.0,
+     10.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 40,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 72,
+    "volume": 15062.4289
+   },
+   "split_B": {
+    "bbox_max": [
+     300.0,
+     10.0,
+     10.0
+    ],
+    "bbox_min": [
+     150.0,
+     0.0,
+     0.0
+    ],
+    "faces": 40,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 72,
+    "volume": 14925.9998
+   }
+  },
+  "export": {
+   "3mf_counts": [
+    56,
+    104,
+    2
+   ],
+   "3mf_files": [
+    "3D/3dmodel.model",
+    "[Content_Types].xml",
+    "_rels/.rels"
+   ],
+   "blend_copy_written": true,
+   "clean_for_stl": {
+    "bbox_max": [
+     15.0,
+     15.0,
+     15.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 36,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 20,
+    "volume": 1875.0
+   },
+   "export_all_keys": [
+    "combined",
+    "parts"
+   ],
+   "export_all_parts": [
+    "rt_expo_a.stl",
+    "rt_expo_b.stl"
+   ],
+   "safe_filename": "Part_1_2_lid_",
+   "stl_combined": {
+    "file": "one.stl",
+    "tris": 104
+   },
+   "stl_per_object": [
+    {
+     "file": "rt_expo_a.stl",
+     "tris": 12
+    },
+    {
+     "file": "rt_expo_b.stl",
+     "tris": 92
+    },
+    {
+     "file": "rt_expo_c.stl",
+     "tris": 36
+    }
+   ]
+  },
+  "features": {
+   "bore_cutter": {
+    "bbox_max": [
+     3.5,
+     4.5,
+     8.5
+    ],
+    "bbox_min": [
+     0.5,
+     1.5,
+     0.0
+    ],
+    "faces": 34,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 64,
+    "volume": 59.6976
+   },
+   "boss_blind": {
+    "bbox_max": [
+     3.0,
+     3.0,
+     12.0
+    ],
+    "bbox_min": [
+     -3.0,
+     -3.0,
+     2.0
+    ],
+    "faces": 68,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 130,
+    "volume": 201.0211
+   },
+   "boss_through": {
+    "bbox_max": [
+     13.0,
+     3.0,
+     12.0
+    ],
+    "bbox_min": [
+     7.0,
+     -3.0,
+     2.0
+    ],
+    "faces": 68,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 130,
+    "volume": 201.0211
+   },
+   "chord_radius": 8.3333,
+   "counterbore": {
+    "bbox_max": [
+     3.0,
+     3.0,
+     5.5
+    ],
+    "bbox_min": [
+     -3.0,
+     -3.0,
+     -1.0
+    ],
+    "faces": 240,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 194,
+    "volume": 106.6973
+   },
+   "countersink": {
+    "bbox_max": [
+     3.2,
+     3.2,
+     5.5
+    ],
+    "bbox_min": [
+     -3.2,
+     -3.2,
+     -0.5
+    ],
+    "faces": 240,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 194,
+    "volume": 81.3387
+   },
+   "finger_notch": {
+    "bbox_max": [
+     2.0,
+     10.0,
+     15.0
+    ],
+    "bbox_min": [
+     0.0,
+     -10.0,
+     0.0
+    ],
+    "faces": 27,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 50,
+    "volume": 459.0978
+   },
+   "hollow_box": {
+    "bbox_max": [
+     20.0,
+     30.0,
+     15.0
+    ],
+    "bbox_min": [
+     -20.0,
+     -30.0,
+     0.0
+    ],
+    "faces": 156,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 160,
+    "volume": 9753.4776
+   },
+   "hollow_box_multi": {
+    "bbox_max": [
+     20.0,
+     30.0,
+     15.0
+    ],
+    "bbox_min": [
+     -20.0,
+     -30.0,
+     0.0
+    ],
+    "faces": 136,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 180,
+    "volume": 11526.6008
+   },
+   "lid_lip": {
+    "bbox_max": [
+     20.0,
+     30.0,
+     17.0
+    ],
+    "bbox_min": [
+     -20.0,
+     -30.0,
+     15.0
+    ],
+    "faces": 76,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 144,
+    "volume": 458.3593
+   },
+   "pcb_supports": [
+    {
+     "bbox_max": [
+      2.5,
+      2.5,
+      5.0
+     ],
+     "bbox_min": [
+      -2.5,
+      -2.5,
+      0.0
+     ],
+     "faces": 68,
+     "modifiers": 0,
+     "nonmanifold_edges": 0,
+     "open_edges": 0,
+     "verts": 130,
+     "volume": 81.9379
+    },
+    {
+     "bbox_max": [
+      22.5,
+      2.5,
+      5.0
+     ],
+     "bbox_min": [
+      17.5,
+      -2.5,
+      0.0
+     ],
+     "faces": 68,
+     "modifiers": 0,
+     "nonmanifold_edges": 0,
+     "open_edges": 0,
+     "verts": 130,
+     "volume": 81.9379
+    }
+   ],
+   "plate_cuts": {
+    "bbox_max": [
+     60.0,
+     40.0,
+     3.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 108,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 196,
+    "volume": 6741.0903
+   },
+   "wire_cutter": {
+    "bbox_max": [
+     2.5,
+     5.0,
+     5.5
+    ],
+    "bbox_min": [
+     -2.5,
+     -5.0,
+     0.5
+    ],
+    "faces": 50,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 96,
+    "volume": 195.7893
+   }
+  },
+  "hardware": {
+   "beds": {
+    "bambu": [
+     256,
+     256,
+     256
+    ],
+    "ender3": [
+     220,
+     220,
+     250
+    ],
+    "prusa_mk4": [
+     250,
+     210,
+     220
+    ],
+    "small": [
+     180,
+     180,
+     180
+    ]
+   },
+   "clearance": 3.25,
+   "params": {
+    "height": 15,
+    "wall": 2.5,
+    "width": 57.5
+   },
+   "params_attr": 15,
+   "screw_spec_M3": {
+    "clear": 3.4,
+    "d": 3.0,
+    "head_d": 5.5,
+    "head_h": 3.0,
+    "insert": 4.2,
+    "insert_depth": 5.0,
+    "nut_af": 5.5,
+    "nut_h": 2.4,
+    "pilot": 2.5
+   },
+   "screws": {
+    "M2": {
+     "clear": 2.4,
+     "d": 2.0,
+     "head_d": 3.8,
+     "head_h": 2.0,
+     "insert": 3.2,
+     "insert_depth": 4.0,
+     "nut_af": 4.0,
+     "nut_h": 1.6,
+     "pilot": 1.7
+    },
+    "M2.5": {
+     "clear": 2.9,
+     "d": 2.5,
+     "head_d": 4.5,
+     "head_h": 2.5,
+     "insert": 3.6,
+     "insert_depth": 4.0,
+     "nut_af": 5.0,
+     "nut_h": 2.0,
+     "pilot": 2.1
+    },
+    "M3": {
+     "clear": 3.4,
+     "d": 3.0,
+     "head_d": 5.5,
+     "head_h": 3.0,
+     "insert": 4.2,
+     "insert_depth": 5.0,
+     "nut_af": 5.5,
+     "nut_h": 2.4,
+     "pilot": 2.5
+    },
+    "M4": {
+     "clear": 4.5,
+     "d": 4.0,
+     "head_d": 7.0,
+     "head_h": 4.0,
+     "insert": 5.6,
+     "insert_depth": 6.0,
+     "nut_af": 7.0,
+     "nut_h": 3.2,
+     "pilot": 3.3
+    },
+    "M5": {
+     "clear": 5.5,
+     "d": 5.0,
+     "head_d": 8.5,
+     "head_h": 5.0,
+     "insert": 6.4,
+     "insert_depth": 7.0,
+     "nut_af": 8.0,
+     "nut_h": 4.0,
+     "pilot": 4.2
+    }
+   },
+   "tol": [
+    0.1,
+    0.15,
+    0.25,
+    0.4
+   ]
+  },
+  "inspection": {
+   "manifold_good": {
+    "boundary_edges": 0,
+    "dimensions": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "modifiers": 0,
+    "name": "rt_insp_good",
+    "nonmanifold_edges": 0,
+    "volume_mm3": 1000.0,
+    "watertight": true
+   },
+   "manifold_open": {
+    "boundary_edges": 4,
+    "dimensions": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "modifiers": 0,
+    "name": "rt_insp_open",
+    "nonmanifold_edges": 0,
+    "volume_mm3": 1000.0,
+    "watertight": false
+   },
+   "report_rows": [
+    {
+     "boundary_edges": 0,
+     "dimensions": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "fits_bed": true,
+     "min_wall_mm": 10.0,
+     "modifiers": 0,
+     "name": "rt_insp_good",
+     "nonmanifold_edges": 0,
+     "overhang_area_mm2": 0.0,
+     "volume_mm3": 1000.0,
+     "watertight": true
+    },
+    {
+     "boundary_edges": 4,
+     "dimensions": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "fits_bed": true,
+     "min_wall_mm": 10.0,
+     "modifiers": 0,
+     "name": "rt_insp_open",
+     "nonmanifold_edges": 0,
+     "overhang_area_mm2": 0.0,
+     "volume_mm3": 1000.0,
+     "watertight": false
+    }
+   ]
+  },
+  "layout": {
+   "grid": [
+    [
+     -10.0,
+     -4.0
+    ],
+    [
+     0.0,
+     -4.0
+    ],
+    [
+     10.0,
+     -4.0
+    ],
+    [
+     -10.0,
+     4.0
+    ],
+    [
+     0.0,
+     4.0
+    ],
+    [
+     10.0,
+     4.0
+    ]
+   ],
+   "linear": [
+    [
+     1.0,
+     2.0
+    ],
+    [
+     6.0,
+     2.0
+    ],
+    [
+     11.0,
+     2.0
+    ],
+    [
+     16.0,
+     2.0
+    ]
+   ],
+   "mirror": [
+    [
+     3,
+     4
+    ],
+    [
+     -3,
+     4
+    ],
+    [
+     3,
+     -4
+    ],
+    [
+     -3,
+     -4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     -5,
+     0
+    ]
+   ],
+   "polar": [
+    [
+     9.6593,
+     2.5882
+    ],
+    [
+     2.5882,
+     9.6593
+    ],
+    [
+     -7.0711,
+     7.0711
+    ],
+    [
+     -9.6593,
+     -2.5882
+    ],
+    [
+     -2.5882,
+     -9.6593
+    ],
+    [
+     7.0711,
+     -7.0711
+    ]
+   ]
+  },
+  "modifiers": {
+   "array": {
+    "bbox_max": [
+     8.0,
+     2.0,
+     2.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 18,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 24,
+    "volume": 24.0
+   },
+   "bevel": {
+    "bbox_max": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 98,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 96,
+    "volume": 971.7025
+   },
+   "cut_objects": [
+    {
+     "bbox_max": [
+      10.0,
+      10.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": 10,
+     "modifiers": 0,
+     "nonmanifold_edges": 0,
+     "open_edges": 0,
+     "verts": 16,
+     "volume": 400.0
+    },
+    {
+     "bbox_max": [
+      22.0,
+      10.0,
+      5.0
+     ],
+     "bbox_min": [
+      12.0,
+      0.0,
+      0.0
+     ],
+     "faces": 10,
+     "modifiers": 0,
+     "nonmanifold_edges": 0,
+     "open_edges": 0,
+     "verts": 16,
+     "volume": 400.0
+    }
+   ],
+   "diff": {
+    "bbox_max": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 40,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 72,
+    "volume": 719.0699
+   },
+   "fuse_copies": {
+    "bbox_max": [
+     10.0,
+     10.0,
+     8.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 140,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 72,
+    "volume": 362.4289
+   },
+   "fuse_sources_kept": [
+    {
+     "bbox_max": [
+      10.0,
+      10.0,
+      3.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": 6,
+     "modifiers": 0,
+     "nonmanifold_edges": 0,
+     "open_edges": 0,
+     "verts": 8,
+     "volume": 300.0
+    },
+    {
+     "bbox_max": [
+      7.0,
+      7.0,
+      8.0
+     ],
+     "bbox_min": [
+      3.0,
+      3.0,
+      2.9
+     ],
+     "faces": 34,
+     "modifiers": 0,
+     "nonmanifold_edges": 0,
+     "open_edges": 0,
+     "verts": 64,
+     "volume": 63.6775
+    }
+   ],
+   "intersect": {
+    "bbox_max": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 22,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 40,
+    "volume": 950.0738
+   },
+   "round_edges": {
+    "bbox_max": [
+     20.0,
+     10.0,
+     6.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 30,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 56,
+    "volume": 1178.5399
+   },
+   "round_multi": {
+    "bbox_max": [
+     20.0,
+     10.0,
+     6.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 114,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 140,
+    "volume": 1138.401
+   },
+   "rounded_box": {
+    "bbox_max": [
+     12.0,
+     8.0,
+     5.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 150,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 152,
+    "volume": 432.4038
+   },
+   "solidify": {
+    "bbox_max": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 12,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 16,
+    "volume": 307.9498
+   },
+   "union": {
+    "bbox_max": [
+     10.0,
+     10.0,
+     15.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 40,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 72,
+    "volume": 1140.465
+   }
+  },
+  "primitives": {
+   "box": {
+    "bbox_max": [
+     5.0,
+     3.0,
+     4.0
+    ],
+    "bbox_min": [
+     -5.0,
+     -3.0,
+     0.0
+    ],
+    "faces": 6,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 8,
+    "volume": 240.0
+   },
+   "box_centered": {
+    "bbox_max": [
+     3.0,
+     4.5,
+     6.0
+    ],
+    "bbox_min": [
+     -1.0,
+     -0.5,
+     0.0
+    ],
+    "faces": 6,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 8,
+    "volume": 120.0
+   },
+   "cone": {
+    "bbox_max": [
+     4.0,
+     4.0,
+     6.0
+    ],
+    "bbox_min": [
+     -4.0,
+     -4.0,
+     0.0
+    ],
+    "faces": 34,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 64,
+    "volume": 131.1007
+   },
+   "cyl_between": {
+    "bbox_max": [
+     2.0,
+     10.0,
+     2.0
+    ],
+    "bbox_min": [
+     -2.0,
+     0.0,
+     -2.0
+    ],
+    "faces": 26,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 48,
+    "volume": 124.2331
+   },
+   "cylinder": {
+    "bbox_max": [
+     4.0,
+     5.0,
+     7.0
+    ],
+    "bbox_min": [
+     -2.0,
+     -1.0,
+     0.0
+    ],
+    "faces": 42,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 80,
+    "volume": 197.1074
+   },
+   "frustum": {
+    "bbox_max": [
+     5.8165,
+     5.8165,
+     5.8165
+    ],
+    "bbox_min": [
+     -2.4495,
+     -2.4495,
+     -2.4495
+    ],
+    "faces": 26,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 48,
+    "volume": 116.5548
+   },
+   "prism_x": {
+    "bbox_max": [
+     2.0,
+     6.0,
+     5.0
+    ],
+    "bbox_min": [
+     -2.0,
+     0.0,
+     0.0
+    ],
+    "faces": 5,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 6,
+    "volume": 60.0
+   },
+   "revolved": {
+    "bbox_max": [
+     3.2,
+     3.2,
+     5.0
+    ],
+    "bbox_min": [
+     -3.2,
+     -3.2,
+     0.0
+    ],
+    "faces": 240,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 194,
+    "volume": 90.888
+   },
+   "revolved_ring": {
+    "bbox_max": [
+     6.0,
+     6.0,
+     6.0
+    ],
+    "bbox_min": [
+     -6.0,
+     -6.0,
+     0.0
+    ],
+    "faces": 240,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 240,
+    "volume": 344.5891
+   },
+   "rounded_polygon_pts": [
+    22,
+    [
+     -18.096,
+     7.4801
+    ],
+    [
+     -6,
+     55
+    ]
+   ],
+   "rounded_prism": {
+    "bbox_max": [
+     18.2726,
+     55.0,
+     2.2
+    ],
+    "bbox_min": [
+     -18.2726,
+     0.0,
+     0.0
+    ],
+    "faces": 54,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 104,
+    "volume": 3083.7497
+   },
+   "slot": {
+    "bbox_max": [
+     9.2441,
+     4.2441,
+     3.0
+    ],
+    "bbox_min": [
+     -1.2441,
+     -1.2441,
+     0.0
+    ],
+    "faces": 28,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 52,
+    "volume": 78.6386
+   },
+   "stadium_pts": [
+    18,
+    [
+     10.0,
+     -2.0
+    ],
+    [
+     -0.0,
+     -2.0
+    ]
+   ]
+  },
+  "scene": {
+   "child_parent_ok": true,
+   "deleted": true,
+   "unique_name_taken": true,
+   "units": [
+    "METRIC",
+    0.001,
+    "MILLIMETERS"
+   ]
+  },
+  "screws": {
+   "boss_clearance": {
+    "bbox_max": [
+     3.3,
+     3.3,
+     12.0
+    ],
+    "bbox_min": [
+     -3.3,
+     -3.3,
+     0.0
+    ],
+    "faces": 68,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 130,
+    "volume": 299.6587
+   },
+   "boss_insert": {
+    "bbox_max": [
+     3.7,
+     3.7,
+     12.0
+    ],
+    "bbox_min": [
+     -3.7,
+     -3.7,
+     0.0
+    ],
+    "faces": 68,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 128,
+    "volume": 443.9631
+   },
+   "boss_pilot": {
+    "bbox_max": [
+     2.85,
+     2.85,
+     12.0
+    ],
+    "bbox_min": [
+     -2.85,
+     -2.85,
+     0.0
+    ],
+    "faces": 68,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 130,
+    "volume": 245.7202
+   },
+   "hole_clearance": {
+    "bbox_max": [
+     1.7,
+     1.7,
+     10.5
+    ],
+    "bbox_min": [
+     -1.7,
+     -1.7,
+     0.0
+    ],
+    "faces": 34,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 64,
+    "volume": 94.7203
+   },
+   "hole_counterbore": {
+    "bbox_max": [
+     3.05,
+     3.05,
+     10.5
+    ],
+    "bbox_min": [
+     -3.05,
+     -3.05,
+     0.0
+    ],
+    "faces": 240,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 194,
+    "volume": 171.3939
+   },
+   "hole_countersink": {
+    "bbox_max": [
+     2.95,
+     2.95,
+     10.5
+    ],
+    "bbox_min": [
+     -2.95,
+     -2.95,
+     0.0
+    ],
+    "faces": 240,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 194,
+    "volume": 114.5243
+   },
+   "magnet": {
+    "bbox_max": [
+     3.05,
+     3.05,
+     3.6
+    ],
+    "bbox_min": [
+     -3.05,
+     -3.05,
+     1.0
+    ],
+    "faces": 34,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 64,
+    "volume": 75.4968
+   },
+   "nut_trap": {
+    "bbox_max": [
+     3.3198,
+     2.875,
+     4.65
+    ],
+    "bbox_min": [
+     -3.3198,
+     -2.875,
+     2.0
+    ],
+    "faces": 8,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 12,
+    "volume": 75.8774
+   },
+   "nut_trap_slide": {
+    "bbox_max": [
+     2.875,
+     6.0,
+     4.65
+    ],
+    "bbox_min": [
+     -2.875,
+     -3.3198,
+     2.0
+    ],
+    "faces": 19,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 29,
+    "volume": 129.3637
+   }
+  },
+  "snaps_vents": {
+   "catch": {
+    "bbox_max": [
+     0.725,
+     3.125,
+     6.125
+    ],
+    "bbox_min": [
+     -0.725,
+     -3.125,
+     3.875
+    ],
+    "faces": 6,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 8,
+    "volume": 20.3906
+   },
+   "hex_vents": {
+    "bbox_max": [
+     40.0,
+     30.0,
+     2.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 102,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 155,
+    "volume": 2067.4462
+   },
+   "hook": {
+    "bbox_max": [
+     2.0,
+     3.0,
+     8.0
+    ],
+    "bbox_min": [
+     0.0,
+     -3.0,
+     0.0
+    ],
+    "faces": 8,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 12,
+    "volume": 61.2
+   },
+   "hook_hanging_pointed": {
+    "bbox_max": [
+     3.3017,
+     0.5209,
+     0.0
+    ],
+    "bbox_min": [
+     -2.9544,
+     -2.4906,
+     -8.0
+    ],
+    "faces": 7,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 10,
+    "volume": 55.8
+   },
+   "prism_xz": {
+    "bbox_max": [
+     5.0,
+     2.0,
+     4.0
+    ],
+    "bbox_min": [
+     0.0,
+     -2.0,
+     0.0
+    ],
+    "faces": 5,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 6,
+    "volume": 40.0
+   },
+   "vent_slots": {
+    "bbox_max": [
+     40.0,
+     30.0,
+     2.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 146,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 274,
+    "volume": 2008.9417
+   }
+  },
+  "text": {
+   "embossed": {
+    "bbox_max": [
+     20.0,
+     10.0,
+     3.6
+    ],
+    "bbox_min": [
+     -20.0,
+     -10.0,
+     0.0
+    ],
+    "faces": 274,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 276,
+    "volume": 2406.2331
+   },
+   "engraved": {
+    "bbox_max": [
+     20.0,
+     10.0,
+     3.0
+    ],
+    "bbox_min": [
+     -20.0,
+     -10.0,
+     0.0
+    ],
+    "faces": 274,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 276,
+    "volume": 2393.7669
+   },
+   "text": {
+    "bbox_max": [
+     6.1,
+     1.955,
+     1.0
+    ],
+    "bbox_min": [
+     -6.27,
+     -1.5,
+     0.0
+    ],
+    "faces": 626,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 420,
+    "volume": 12.9611
+   }
+  },
+  "threads": {
+   "form_iso": [
+    1.0,
+    0.6,
+    0.0
+   ],
+   "form_round": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "radii_iso": [
+    4.72,
+    4.8533,
+    4.9867,
+    5.0,
+    4.9467,
+    4.8133,
+    4.68,
+    4.5467,
+    4.5,
+    4.5,
+    4.5,
+    4.5867
+   ],
+   "radii_round_2start_left": [
+    4.8273,
+    4.9945,
+    4.9173,
+    4.6727,
+    4.5055,
+    4.5827,
+    4.8273,
+    4.9945,
+    4.9173,
+    4.6727,
+    4.5055,
+    4.5827
+   ],
+   "ring_tube": {
+    "bbox_max": [
+     6.0,
+     6.0,
+     4.0
+    ],
+    "bbox_min": [
+     -6.0,
+     -6.0,
+     0.0
+    ],
+    "faces": 96,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 96,
+    "volume": 219.4785
+   },
+   "spec_G9": {
+    "form": "round",
+    "pitch": 2.0,
+    "r_max": 10.2,
+    "r_min": 9.4
+   },
+   "spec_M10x1_int": {
+    "form": "iso",
+    "pitch": 1.0,
+    "r_max": 5.2,
+    "r_min": 4.6588
+   },
+   "spec_M8": {
+    "form": "iso",
+    "pitch": 1.25,
+    "r_max": 3.8,
+    "r_min": 3.0332
+   },
+   "threaded_tube": {
+    "bbox_max": [
+     5.9,
+     5.9,
+     1.05
+    ],
+    "bbox_min": [
+     -5.9,
+     -5.9,
+     -5.0
+    ],
+    "faces": 10752,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 10752,
+    "volume": 277.9264
+   },
+   "z_steps": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0,
+    1.125,
+    1.25,
+    1.375,
+    1.5,
+    1.625,
+    1.75,
+    1.875,
+    2.0,
+    2.125,
+    2.25,
+    2.375,
+    2.5,
+    2.625,
+    2.75,
+    2.875,
+    3.0
+   ]
+  },
+  "transforms": {
+   "a": {
+    "bbox_max": [
+     3.3301,
+     -2.2321,
+     5.0
+    ],
+    "bbox_min": [
+     -1.134,
+     -5.9641,
+     4.0
+    ],
+    "faces": 6,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 8,
+    "volume": 8.0
+   },
+   "b": {
+    "bbox_max": [
+     5.0622,
+     -4.7321,
+     3.0
+    ],
+    "bbox_min": [
+     2.6962,
+     -7.8301,
+     -0.0
+    ],
+    "faces": 6,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 8,
+    "volume": 9.0
+   },
+   "bbox": [
+    [
+     -1.134,
+     -7.8301,
+     2.0
+    ],
+    [
+     5.0622,
+     -2.2321,
+     7.0
+    ]
+   ],
+   "center": [
+    1.9641,
+    -5.0311,
+    4.5
+   ],
+   "dup": {
+    "bbox_max": [
+     22.0,
+     50.0,
+     4.0
+    ],
+    "bbox_min": [
+     17.0,
+     30.0,
+     0.0
+    ],
+    "faces": 6,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 8,
+    "volume": 400.0
+   },
+   "joined": {
+    "bbox_max": [
+     4.0,
+     1.0,
+     1.0
+    ],
+    "bbox_min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "faces": 12,
+    "modifiers": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "verts": 16,
+    "volume": 2.0
+   },
+   "row": [
+    {
+     "bbox_max": [
+      10.0,
+      10.0,
+      2.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "faces": 6,
+     "modifiers": 0,
+     "nonmanifold_edges": 0,
+     "open_edges": 0,
+     "verts": 8,
+     "volume": 200.0
+    },
+    {
+     "bbox_max": [
+      22.0,
+      20.0,
+      4.0
+     ],
+     "bbox_min": [
+      17.0,
+      0.0,
+      0.0
+     ],
+     "faces": 6,
+     "modifiers": 0,
+     "nonmanifold_edges": 0,
+     "open_edges": 0,
+     "verts": 8,
+     "volume": 400.0
+    }
+   ]
+  }
+ },
+ "meta": {
+  "blender": "5.1.0",
+  "utils_3d_version": "1.1.0"
+ }
+}

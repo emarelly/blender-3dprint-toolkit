@@ -17,7 +17,7 @@ Identical to the master spec (units, coordinate system, library, material PETG 0
 | Construction | `chain_pulley_scraper_flat_build.py` runs the master build script with `COLL_NAME`, `OBJ_NAME` and `RIM` overridden | decided |
 
 ## Part 1 — ChainScraperFlat
-- **Construction:** `rounded_polygon` outline → `u.make_prism(..., 'Z', 0, 2.2)` → bottom chamfer 0.4 → Ø18 hole cut → slot + 4.6 mouth cut → `u.clean_for_stl`, `u.drop_to_bed`.
+- **Construction:** `u.rounded_polygon` outline → `u.make_prism(..., 'Z', 0, 2.2)` → bottom chamfer 0.4 → Ø18 hole cut → slot + 4.6 mouth cut → `u.clean_for_stl`, `u.drop_to_bed`.
 - **Geometry:** bounding box X ±18.28 (36.56), Y 0 … 55, Z 0 … 2.2.
 - **Object name:** `ChainScraperFlat`
 

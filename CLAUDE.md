@@ -13,7 +13,10 @@ Blender (`bpy`) Python tooling for 3D-printable models, in millimetres. Layout:
   - `projects/g9_dome_adapter/`: one-piece outdoor-lamp adapter (made with the skill): M10×1 pipe → G9 glass-shade thread spigot + Ø60 dome cover with an O-ring face seal. `g9_dome_adapter_description.md` (spec) + `g9_dome_adapter_build.py` (two feature meshes, `MODE` build/export, `LAYOUT`); built entirely without Booleans (`make_revolved_ring` + `make_threaded_tube`). `g9_dome_adapter_sketch.html` is a section sketch drawn from the build's values (update it with the spec when dimensions change).
   - `projects/vacuum_bag_adapter/`: one-piece PETG adapter (made with the skill, spec v1.3 after test prints): a 39.5 × 17.3 oval spigot with 8 mm end arcs (copied from another vacuum adapter) → a socket with the bag cover's own thread (Ø24.4/26.6, pitch 1.5, round) for the valve's male Ø23.5–25.1 inlet, sealing on a flat Ø21 shoulder; `SPIGOT_ADJ` / `THREAD_ADJ` (0.0) tune the fits. Printed oval end down. The whole part is one `make_ring_tube` (local `oval_radius` helper gives the oval as a radius per angle; ruled loft; thread rings from `thread_radii`), no Booleans; `ASSEMBLY_CHECK` measures overlap with a dummy valve (0). `vacuum_bag_adapter_test_build.py` builds two test rings (oval spigot 10 mm, threaded socket on a 3.2 mm base) and **loads the main script's SETTINGS-to-PART section** (settings, derived values, `spigot_rings` / `socket_thread_rings`) at run time; keep those marker lines intact. The valve's real thread is two-start (1.0 between ridges, lead 2.0; `thread_radii(..., starts=2)`): `vacuum_bag_adapter_2start_build.py` runs the whole main script with an `OVERRIDES` dict (object `VBA2S_Adapter`), and `vacuum_bag_coupler_build.py` (+ spec) is a 17 mm coupler (male single-start P1.5 at the bed → female two-start P1.0 on top) so the already printed P1.5 adapter fits the valve; it loads the SETTINGS-to-PART section too.
 
-`utils_3d.py` is deliberately **not** copied into projects. No git repo, no test suite, no linter, no build step.
+  - `projects/text_test_plate/`: 70 × 30 × 2 test plate with embossed (`TEXT 123`) and engraved (`Abc 456`) 8 mm text, 0.6 mm, to check text quality in the slicer; `text_test_plate_build.py` always writes `text_test_plate.stl` next to itself.
+- **`tests/`:** `regress_utils.py` (regression test for `utils_3d.py`) and `utils_baseline.json` (its baseline). See "Running / verifying".
+
+`utils_3d.py` is deliberately **not** copied into projects. No linter, no build step; the regression test is the only automated test.
 
 ## Running / verifying
 
@@ -36,7 +39,9 @@ Verification, after any geometry change and always before telling the user a mod
 3. **Fit / motion:** builds with moving or mating parts carry their own checks (`ASSEMBLY_CHECK` in the phone box: closed overlap, dummy phone at nominal and extreme positions, hinge swing, latch lift, drop-in) — all overlaps must read as designed.
 4. **Visual:** headless Workbench renders (or the live Blender screenshot tool) to compare against the spec.
 
-For quick regression checks, compare per-object volume + bounding box between two builds (the utils refactor was verified identical to the original this way). Throwaway scripts go in the scratchpad, not the repo.
+**After any change to `utils_3d.py`**, run the regression test: `python run_blender.py tests/regress_utils.py` (about a minute). It builds a fixed set of objects covering all 12 sections and compares volume, bounding box, vertex/face counts, watertightness and the helpers' return values with `tests/utils_baseline.json`; exit status 1 lists every difference. If a difference is intended (new default, finer tessellation), check it, bump `__version__` at the top of `utils_3d.py`, re-run with `-- --update` and commit the new baseline together with the change. `-- --only threads,text` runs some cases; `UTILS_3D_DIR=<folder>` tests another copy of the library (e.g. a future split package) against the same baseline. A new public helper gets a line in the matching `case_*` function.
+
+For quick regression checks of a project, compare per-object volume + bounding box between two builds. Throwaway scripts go in the scratchpad, not the repo.
 
 ## Architecture
 

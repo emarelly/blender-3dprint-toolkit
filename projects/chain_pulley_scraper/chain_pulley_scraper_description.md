@@ -8,7 +8,7 @@ A flat hand scraper for cleaning chain pulley (derailleur jockey wheel) grooves,
 ## General rules
 - **Units:** millimetres. Scene unit system METRIC, scale 0.001, length unit MILLIMETERS (`setup_units_mm()`).
 - **Coordinate system:** origin at the middle of the wide edge; X across the width, +Y from the wide edge toward the tip, Z up, Z = 0 is the print bed.
-- **Library:** geometry is built with `utils_3d.py` (found via `UTILS_DIR` / `UTILS_3D_DIR` / parent folders); every Bevel/Boolean is applied, no modifiers remain. One local helper, `rounded_polygon`, makes the rounded outline (utils_3d has none).
+- **Library:** geometry is built with `utils_3d.py` (found via `UTILS_DIR` / `UTILS_3D_DIR` / parent folders); every Bevel/Boolean is applied, no modifiers remain.
 - **Files:** `projects/chain_pulley_scraper/chain_pulley_scraper_description.md` (this spec), `chain_pulley_scraper_build.py`, `chain_pulley_scraper_sketch.html`.
 - **Collection:** `ChainScraper`.
 - **Printer / material:** PETG, 0.4 mm nozzle (line 0.45), layer 0.2 mm. Bed 220 × 220 × 250 is only a placeholder check; the part is 55 × 40 × 4.6.
@@ -40,7 +40,7 @@ Source: **stated** (user said it), **chosen** (user picked from options), **sugg
 | Finding `utils_3d.py` | parent-folder search, no setup | decided |
 
 ## Part 1 — ChainScraper
-- **Construction:** `rounded_polygon` outline (24 segments per corner) → `u.make_prism(..., 'Z', 0, 4.6)` → `u.round_edges(..., 0.4, 'BOTTOM', segments=1)` (chamfer). An oversize pocket box (Z 2.2 … 5.6) loses the rim ring (cylinder R 11.7 at (0, 14)) and the rim band (box Y ≤ 2.7), then is cut from the body, leaving the plate at 2.2 and the rim at 4.6. Then the Ø18 hole (cylinder, 96 segments) and the slot (`u.make_slot`, stadium, centre of the round end at Y = 47.95, open past the tip) are cut, then the slot mouth (box X ±2.3, Y 53.3 … past the tip). `u.clean_for_stl`, `u.drop_to_bed`.
+- **Construction:** `u.rounded_polygon` outline (24 segments per corner) → `u.make_prism(..., 'Z', 0, 4.6)` → `u.round_edges(..., 0.4, 'BOTTOM', segments=1)` (chamfer). An oversize pocket box (Z 2.2 … 5.6) loses the rim ring (cylinder R 11.7 at (0, 14)) and the rim band (box Y ≤ 2.7), then is cut from the body, leaving the plate at 2.2 and the rim at 4.6. Then the Ø18 hole (cylinder, 96 segments) and the slot (`u.make_slot`, stadium, centre of the round end at Y = 47.95, open past the tip) are cut, then the slot mouth (box X ±2.3, Y 53.3 … past the tip). `u.clean_for_stl`, `u.drop_to_bed`.
 - **Geometry:** the 40 and 12 widths are measured between the corner points of the straight sides before rounding (as drawn in the sketch); after the R6 / R2 rounding the real bounding box is X ±18.28 (36.56 wide), Y 0 … 55, Z 0 … 4.6; plate Z 0 … 2.2; rim Z 2.2 … 4.6 where X, Y lie in the band (Y 0 … 2.7) or in the ring (radius 9 … 11.7 round (0, 14)); outline clipped.
 - **Features:**
 
