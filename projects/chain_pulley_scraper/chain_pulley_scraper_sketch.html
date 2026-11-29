@@ -1,0 +1,153 @@
+<title>Chain Pulley Scraper</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one drawing card (top view + centre-line section), then dimension table and print notes beside it */
+:root{
+  --bg:#f3f5f4; --card:#ffffff; --fg:#1b2420; --muted:#5d6b65; --line:#cfd8d3;
+  --part:#1f9d55; --part-fill:#bfe8cf; --dim:#2b5fb3; --alert:#c0392b; --hatch:#1f9d55;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace; --sans:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121815; --card:#1a2320; --fg:#e4ece7; --muted:#9baba3; --line:#33423b;
+  --part:#43c97c; --part-fill:#1f4a33; --dim:#7aa7f0; --alert:#ff7a6b; --hatch:#43c97c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121815; --card:#1a2320; --fg:#e4ece7; --muted:#9baba3; --line:#33423b;
+  --part:#43c97c; --part-fill:#1f4a33; --dim:#7aa7f0; --alert:#ff7a6b; --hatch:#43c97c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);
+  padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:1.5rem;margin:0;text-wrap:balance}
+p.sub{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.scroll{overflow-x:auto}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{font-family:var(--mono);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+ul{margin:0;padding-left:18px;font-size:.88rem;line-height:1.5}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--fg)}
+svg .dimt{fill:var(--dim)} svg .lbl{fill:var(--muted)}
+</style>
+<div class="wrap">
+  <div>
+    <h1>Chain Pulley Scraper</h1>
+    <p class="sub">Flat PETG plate, printed bed-face down. Dimensions in mm. Origin at the middle of the wide edge, +Y toward the tip, Z = 0 on the bed.</p>
+  </div>
+  <div class="card scroll"><h2>Top view and centre-line section (scale 7 px per mm)</h2>
+    <svg id="s" width="980" height="470" viewBox="0 0 980 470" role="img" aria-label="Top view and section of the scraper"></svg>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Dimensions</h2><table id="t"></table></div>
+    <div class="card"><h2>Assembly and printing</h2>
+      <ul>
+        <li>Use: push the 12 mm tip with its 2.1 mm slot into the pulley gap and scrape along the groove. Thumb goes in the Ø18 hole, fingers hold the raised rim.</li>
+        <li>Print: bed face down, rim up, no supports, no overhangs. Elephant-foot chamfer 0.4 on the bed edge.</li>
+        <li>Material: PETG, 0.4 nozzle, line 0.45, layer 0.2. Plate 2.2 = 11 layers, rim top 4.6 = 23 layers.</li>
+        <li>The 40 and 12 widths are measured between the corner points before rounding; the real widest point after the R6 corners is 36.56.</li>
+        <li>Blade arms either side of the slot: 4.95 mm each, 3.7 mm each at the mouth (min wall 0.9).</li>
+        <li>Slot is modelled at exactly 2.1; the 4.6 mm mouth is a square step. The script has a <b>SLOT_ADJ</b> setting for tuning after a test print.</li>
+        <li style="color:var(--muted)">Green: printed part. Nothing here is shown red, so no value is open.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+// values: same names as the build's SETTINGS block
+const W_WIDE=40, W_TIP=12, LEN=55, R_WIDE=6, R_TIP=2;
+const HOLE_D=18, HOLE_Y=14, SLOT_W=2.1, SLOT_L=8, SLOT_NARROW_L=6.3, SLOT_MOUTH_W=4.6;
+const T_PLATE=2.2, T_RIM=4.6, RIM_W=2.7;
+const S=7, NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById("s");
+const OX=260, OY=40;                         // top view: wide edge centre in screen px
+const X=x=>OX+x*S, Y=y=>OY+y*S;
+function el(n,a,txt,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;(p||svg).appendChild(e);return e}
+// outline polygon, rounded
+const pts=[[-W_WIDE/2,0,R_WIDE],[W_WIDE/2,0,R_WIDE],[W_TIP/2,LEN,R_TIP],[-W_TIP/2,LEN,R_TIP]];
+function roundedPath(P,map){
+  const n=P.length, seg=[];
+  for(let i=0;i<n;i++){
+    const a=P[(i+n-1)%n], b=P[i], c=P[(i+1)%n], r=b[2];
+    let v1=[a[0]-b[0],a[1]-b[1]], v2=[c[0]-b[0],c[1]-b[1]];
+    const l1=Math.hypot(...v1), l2=Math.hypot(...v2); v1=v1.map(q=>q/l1); v2=v2.map(q=>q/l2);
+    const th=Math.acos(v1[0]*v2[0]+v1[1]*v2[1]), d=r/Math.tan(th/2);
+    const p1=[b[0]+v1[0]*d,b[1]+v1[1]*d], p2=[b[0]+v2[0]*d,b[1]+v2[1]*d];
+    const cr=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
+    seg.push({p1,p2,r,sw:cr>0?1:0});
+  }
+  let d="";
+  seg.forEach((s,i)=>{const m1=map(s.p1),m2=map(s.p2);
+    d+=(i?"L":"M")+m1[0]+" "+m1[1]+"A"+s.r*S+" "+s.r*S+" 0 0 "+s.sw+" "+m2[0]+" "+m2[1]});
+  return d+"Z";
+}
+const map=p=>[X(p[0]),Y(p[1])];
+const defs=el("defs",{});
+const cp=el("clipPath",{id:"cp"},null,defs);
+el("path",{d:roundedPath(pts,map)},null,cp);
+// plate
+el("path",{d:roundedPath(pts,map),fill:"var(--part-fill)",stroke:"var(--part)","stroke-width":2});
+// rim (hatched) = band along wide edge + ring round hole, clipped to outline
+const pat=el("pattern",{id:"h",width:6,height:6,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},null,defs);
+el("line",{x1:0,y1:0,x2:0,y2:6,stroke:"var(--hatch)","stroke-width":2},null,pat);
+const g=el("g",{"clip-path":"url(#cp)"});
+el("rect",{x:X(-W_WIDE/2),y:Y(0),width:W_WIDE*S,height:RIM_W*S,fill:"url(#h)"},null,g);
+el("circle",{cx:X(0),cy:Y(HOLE_Y),r:(HOLE_D/2+RIM_W)*S,fill:"url(#h)",stroke:"var(--part)","stroke-width":1},null,g);
+// hole
+el("circle",{cx:X(0),cy:Y(HOLE_Y),r:HOLE_D/2*S,fill:"var(--card)",stroke:"var(--part)","stroke-width":2});
+// slot (rounded bottom)
+const sx=SLOT_W/2, sb=LEN-SLOT_L, mx=SLOT_MOUTH_W/2, ys0=sb+SLOT_NARROW_L;
+el("path",{d:`M${X(-mx)} ${Y(LEN)}L${X(-mx)} ${Y(ys0)}L${X(-sx)} ${Y(ys0)}L${X(-sx)} ${Y(sb+sx)}A${sx*S} ${sx*S} 0 0 1 ${X(sx)} ${Y(sb+sx)}L${X(sx)} ${Y(ys0)}L${X(mx)} ${Y(ys0)}L${X(mx)} ${Y(LEN)}Z`,fill:"var(--card)",stroke:"var(--part)","stroke-width":2});
+// axes
+el("line",{x1:X(0),y1:Y(-6),x2:X(0),y2:Y(LEN+6),stroke:"var(--muted)","stroke-dasharray":"8 3 2 3","stroke-width":.8});
+el("circle",{cx:X(0),cy:Y(0),r:3,fill:"var(--alert)"});
+el("text",{x:X(0)+6,y:Y(0)-4,class:"lbl"},"origin (0,0)");
+el("text",{x:X(0)+8,y:Y(LEN+4),class:"lbl"},"+Y");
+// dimension helpers
+function dimH(x1,x2,y,txt,ty){el("line",{x1:X(x1),y1:y,x2:X(x2),y2:y,stroke:"var(--dim)","stroke-width":1,"marker-start":"url(#ar)","marker-end":"url(#ar)"});
+  el("text",{x:(X(x1)+X(x2))/2,y:y+ (ty||-4),"text-anchor":"middle",class:"dimt"},txt)}
+function dimV(y1,y2,x,txt){el("line",{x1:x,y1:Y(y1),x2:x,y2:Y(y2),stroke:"var(--dim)","stroke-width":1,"marker-start":"url(#ar)","marker-end":"url(#ar)"});
+  el("text",{x:x-5,y:(Y(y1)+Y(y2))/2,"text-anchor":"end",class:"dimt"},txt)}
+const mk=el("marker",{id:"ar",markerWidth:8,markerHeight:8,refX:4,refY:4,orient:"auto-start-reverse"},null,defs);
+el("path",{d:"M0 1L4 4L0 7",fill:"none",stroke:"var(--dim)","stroke-width":1},null,mk);
+dimH(-W_WIDE/2,W_WIDE/2,Y(0)-14,`${W_WIDE}`,-5);
+dimH(-W_TIP/2,W_TIP/2,Y(LEN)+18,`${W_TIP}`,-5);
+dimV(0,LEN,X(-W_WIDE/2)-26,`${LEN}`);
+dimV(0,HOLE_Y,X(W_WIDE/2)+28,`${HOLE_Y}`);
+// hole dim
+el("text",{x:X(0),y:Y(HOLE_Y)+4,"text-anchor":"middle",class:"dimt"},`Ø${HOLE_D}`);
+el("text",{x:X(W_WIDE/2)+8,y:Y(HOLE_Y)+22,class:"lbl"},"hole centre");
+// rim leader
+el("line",{x1:X(-16),y1:Y(1.3),x2:X(-W_WIDE/2)-30,y2:Y(14),stroke:"var(--muted)","stroke-width":.8});
+el("text",{x:X(-W_WIDE/2)-110,y:Y(14)-2,class:"lbl"},`rim ${RIM_W} wide,`);
+el("text",{x:X(-W_WIDE/2)-110,y:Y(14)+11,class:"lbl"},`top Z = ${T_RIM}`);
+// slot leader
+el("line",{x1:X(0)+2,y1:Y(LEN-4),x2:X(W_TIP/2)+30,y2:Y(LEN-14),stroke:"var(--muted)","stroke-width":.8});
+el("text",{x:X(W_TIP/2)+34,y:Y(LEN-14),class:"lbl"},`slot ${SLOT_W} wide, ${SLOT_L} deep,`);
+el("text",{x:X(W_TIP/2)+34,y:Y(LEN-14)+12,class:"lbl"},`round bottom; mouth ${SLOT_MOUTH_W} wide after ${SLOT_NARROW_L}`);
+el("text",{x:X(-W_WIDE/2)+6,y:Y(0)+14,class:"lbl",style:"font-size:9px"},`R${R_WIDE}`);
+el("text",{x:X(W_TIP/2)-26,y:Y(LEN)-8,class:"lbl",style:"font-size:9px"},`R${R_TIP}`);
+// ---- section along centre line, to the right (Y runs left to right) ----
+const SY=200, zs=S*3.2, ys=3.2, base=680;
+const Zp=z=>SY-z*zs, yy=y=>base+y*ys;
+const hF=HOLE_Y-HOLE_D/2, hB=HOLE_Y+HOLE_D/2, rB=hB+RIM_W, sl=LEN-SLOT_L;
+const prof=[[0,0],[LEN,0],[LEN,T_PLATE],[rB,T_PLATE],[rB,T_RIM],[hB,T_RIM],[hB,T_PLATE],[hF,T_PLATE],[hF,T_RIM],[0,T_RIM]];
+el("path",{d:"M"+prof.map(p=>yy(p[0])+" "+Zp(p[1])).join("L")+"Z",fill:"url(#h)",stroke:"var(--part)","stroke-width":1.5});
+// plate-and-hole gap drawn already; slot: show as white gap at tip
+el("rect",{x:yy(sl),y:Zp(T_PLATE)-1,width:SLOT_L*ys,height:T_PLATE*zs+2,fill:"var(--card)",stroke:"var(--dim)","stroke-dasharray":"3 2"});
+el("line",{x1:yy(-4),y1:Zp(0),x2:yy(LEN+4),y2:Zp(0),stroke:"var(--muted)","stroke-width":1});
+el("text",{x:yy(0),y:Zp(0)+16,class:"lbl"},"Z = 0 (bed)");
+el("text",{x:yy(0),y:Zp(T_RIM)-34,"font-weight":600},"Section along Y (centre line, Z stretched x"+(zs/ys).toFixed(1)+")");
+// dims in section
+el("line",{x1:yy(0)-14,y1:Zp(0),x2:yy(0)-14,y2:Zp(T_RIM),stroke:"var(--dim)","marker-start":"url(#ar)","marker-end":"url(#ar)"});
+el("text",{x:yy(0)-20,y:Zp(T_RIM/2)+4,"text-anchor":"end",class:"dimt"},`${T_RIM}`);
+el("line",{x1:yy(LEN)+12,y1:Zp(0),x2:yy(LEN)+12,y2:Zp(T_PLATE),stroke:"var(--dim)","marker-start":"url(#ar)","marker-end":"url(#ar)"});
+el("text",{x:yy(LEN)+18,y:Zp(T_PLATE/2)+4,class:"dimt"},`${T_PLATE}`);
+el("text",{x:yy(HOLE_Y),y:Zp(T_RIM)-10,"text-anchor":"middle",class:"dimt"},`Ø${HOLE_D} hole`);
+el("text",{x:yy(sl+SLOT_L/2),y:Zp(T_PLATE)-12,"text-anchor":"middle",class:"dimt"},"slot");
+el("text",{x:yy(0),y:Zp(0)+44,class:"lbl"},"hatched = printed section");
+// table
+const rows=[["Overall length (Y)",LEN],["Wide end width (X)",W_WIDE],["Tip width",W_TIP],["Corner radius, wide end / tip",R_WIDE+" / "+R_TIP],
+ ["Plate thickness",T_PLATE],["Grip rim height",T_RIM],["Rim width",RIM_W],["Finger hole Ø",HOLE_D],["Hole centre Y",HOLE_Y],
+ ["Tip slot width",SLOT_W],["Tip slot depth",SLOT_L],["Slot narrow length from closed end",SLOT_NARROW_L],["Slot mouth width (last "+(SLOT_L-SLOT_NARROW_L).toFixed(1)+")",SLOT_MOUTH_W],["Blade arm width each side",((W_TIP-SLOT_W)/2).toFixed(2)]];
+document.getElementById("t").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join("");
+</script>

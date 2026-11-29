@@ -1,0 +1,142 @@
+<title>Spacer Pin Sketch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one drawing card (top, front, print-pose views) above a dimension table and notes. */
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --fg:#1b2430; --muted:#5b6878; --line:#1b2430;
+  --part:#2f6f9f; --hatch:#7fa6c4; --dim:#b3541e; --grid:#d6dde5; --open:#c8102e;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sans:"Inter",system-ui,Segoe UI,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --card:#1a2129; --fg:#e4eaf0; --muted:#93a0ae; --line:#e4eaf0;
+  --part:#6fb0de; --hatch:#3f6d8c; --dim:#f09a62; --grid:#2c3641; --open:#ff6b7f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --card:#1a2129; --fg:#e4eaf0; --muted:#93a0ae; --line:#e4eaf0;
+  --part:#6fb0de; --hatch:#3f6d8c; --dim:#f09a62; --grid:#2c3641; --open:#ff6b7f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);
+  padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:1.3rem;margin:0;text-wrap:balance}
+h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+p,li{line-height:1.5}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:14px;min-width:0}
+.scroll{overflow-x:auto}
+svg{display:block;min-width:820px;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+td,th{text-align:left;padding:5px 8px;border-bottom:1px solid var(--grid)}
+td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+ul{margin:0;padding-left:1.1rem}
+</style>
+
+<main>
+<h1>Spacer with pin: dimensioned sketch</h1>
+<div class="card">
+  <h2>Views (mm, drawn to scale 10 px = 1 mm)</h2>
+  <div class="scroll"><svg id="s" viewBox="0 0 900 545" role="img" aria-label="Top view, front view and print pose of the spacer with pin"></svg></div>
+</div>
+<div class="cols">
+  <div class="card"><h2>Dimensions</h2>
+    <table id="t"></table></div>
+  <div class="card"><h2>Assembly, print, notes</h2>
+    <ul>
+      <li>One printed part made of two meshes in Blender (Spacer_Body, Spacer_Pin; the pin reaches 0.2 mm into the body). Export mode fuses them into one STL.</li>
+      <li>Modelled (assembled) pose: spacer bottom at Z = 0, pin hangs below it (Z −8 … 0), rounded edges on the top face.</li>
+      <li>Print pose: flipped 180° about X, pin up, rounded face on the bed. No supports. The first layers of the 1 mm round start about 0.56 mm inside the outline.</li>
+      <li>Pin is printed at its nominal Ø 3.0, with no hole compensation applied. Only the pin tip is rounded (R 0.75); the base meets the spacer square.</li>
+      <li>Load: two of these spacers carry a person (about 100 kg, so about 500 N each) in <b>compression</b> on the 43 × 12 face, roughly 1 MPa. The pin only locates and must not take sideways load: a printed Ø 3 PETG pin cannot.</li>
+      <li>Material PETG, 0.4 nozzle (line 0.45), 0.2 layers. Indoor use.</li>
+    </ul></div>
+</div>
+</main>
+
+<script>
+// Same names as the build script's SETTINGS block
+const L=43, W=12, H=13.3, END_R=6, PIN_D=3, PIN_H=8, EDGE_R=1.0;
+const S=10, NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('s');
+function el(tag,a,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+const defs=el('defs',{});
+const pat=document.createElementNS(NS,'pattern');pat.setAttribute('id','h');pat.setAttribute('width',6);pat.setAttribute('height',6);pat.setAttribute('patternUnits','userSpaceOnUse');pat.setAttribute('patternTransform','rotate(45)');
+const pl=document.createElementNS(NS,'line');for(const[k,v]of Object.entries({x1:0,y1:0,x2:0,y2:6,stroke:'var(--hatch)','stroke-width':1.5}))pl.setAttribute(k,v);pat.appendChild(pl);defs.appendChild(pat);
+const OUT={fill:'url(#h)',stroke:'var(--line)','stroke-width':1.6};
+const TXT={fill:'var(--fg)','font-size':12,'font-family':'ui-monospace,Consolas,monospace'};
+const DIM={stroke:'var(--dim)','stroke-width':1,fill:'none'};
+function label(x,y,t,anchor='middle',c='var(--dim)'){el('text',{...TXT,x,y,'text-anchor':anchor,fill:c},t)}
+function title(x,y,t){el('text',{...TXT,x,y,'font-size':13,'font-weight':700,'text-anchor':'middle'},t)}
+function hdim(x1,x2,y,t,ext1,ext2){ // horizontal dimension at y; ext lines go to y1/y2 given
+  el('line',{...DIM,x1,y1:y,x2,y2:y,'marker-start':'','marker-end':''});
+  [x1,x2].forEach((x,i)=>{el('line',{...DIM,x1:x,y1:y-5,x2:x,y2:y+5});});
+  if(ext1!=null){el('line',{...DIM,x1,y1:y,x2:x1,y2:ext1,'stroke-dasharray':'2 3'});el('line',{...DIM,x1:x2,y1:y,x2:x2,y2:ext2,'stroke-dasharray':'2 3'})}
+  label((x1+x2)/2,y-6,t)}
+function vdim(y1,y2,x,t,ext,side=1){
+  el('line',{...DIM,x1:x,y1,x2:x,y2});
+  [y1,y2].forEach(y=>el('line',{...DIM,x1:x-5,y1:y,x2:x+5,y2:y}));
+  if(ext!=null){el('line',{...DIM,x1:x,y1,x2:ext,y2:y1,'stroke-dasharray':'2 3'});el('line',{...DIM,x1:x,y1:y2,x2:ext,y2:y2,'stroke-dasharray':'2 3'})}
+  el('text',{...TXT,x:x+side*8,y:(y1+y2)/2+4,'text-anchor':side>0?'start':'end',fill:'var(--dim)'},t)}
+
+// ---------- TOP VIEW (X-Y), spacer centre at origin ----------
+const cx=330, cy=125;
+title(cx,14,'Top view (X–Y)');
+const x0=cx-L/2*S, x1=cx+L/2*S, r=END_R*S;
+el('path',{...OUT,d:`M ${x0+r} ${cy-r} L ${x1-r} ${cy-r} A ${r} ${r} 0 0 1 ${x1-r} ${cy+r} L ${x0+r} ${cy+r} A ${r} ${r} 0 0 1 ${x0+r} ${cy-r} Z`});
+el('circle',{cx,cy,r:PIN_D/2*S,fill:'none',stroke:'var(--line)','stroke-width':1.2,'stroke-dasharray':'4 3'});
+// axes at origin
+el('line',{x1:cx-40,y1:cy,x2:cx+40,y2:cy,stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'8 3 2 3'});
+el('line',{x1:cx,y1:cy-r-8,x2:cx,y2:cy+r+8,stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'8 3 2 3'});
+label(cx+46,cy-4,'+X','start','var(--muted)');label(cx+4,cy-r-12,'+Y','start','var(--muted)');
+label(cx+22,cy+30,'origin (0,0)','start','var(--muted)');
+hdim(x0,x1,cy-r-30,'43',cy-r,cy-r);
+vdim(cy-r,cy+r,x0-34,'12',x0,-1);
+// R6 leader
+el('line',{...DIM,x1:x1-r,y1:cy,x2:x1-r+r*Math.cos(-0.7),y2:cy+r*Math.sin(-0.7)});
+label(x1+8,cy-48,'R 6 (full arc)','start');
+el('line',{...DIM,x1:cx+10,y1:cy+10,x2:cx+80,y2:cy+64});
+label(cx+84,cy+80,'pin Ø 3 (below, dashed)','start');
+
+// pin with rounded tip only; c = axis x, y0 = base plane y, dir = +1 pin points down the page, -1 up
+const TIP_R=0.75;
+function pin(c,y0,dir){
+  const R=PIN_D/2;
+  const side=[[R,0],[R,PIN_H-TIP_R]]; // right side from the base up to the tip, no base fillet
+  for(let i=1;i<=12;i++){const b=Math.PI/2*i/12;side.push([R-TIP_R+TIP_R*Math.cos(b),PIN_H-TIP_R+TIP_R*Math.sin(b)])}
+  const pt=(s,[u,v])=>`${(c+s*u*S).toFixed(1)},${(y0+dir*v*S).toFixed(1)}`;
+  const right=side.map(p=>pt(1,p)), left=side.slice().reverse().map(p=>pt(-1,p));
+  const all=right.concat(left).join(' ');
+  el('polygon',{points:all,fill:'url(#h)',stroke:'none'});
+  el('polyline',{points:all,fill:'none',stroke:'var(--line)','stroke-width':1.6,'stroke-linejoin':'round'});
+}
+
+// ---------- FRONT VIEW (X-Z), assembled pose ----------
+const yT=275, yB=yT+H*S, yP=yB+PIN_H*S, rr=EDGE_R*S;
+title(cx,yT-40,'Front view (X–Z), assembled pose');
+el('path',{...OUT,d:`M ${x0} ${yB} L ${x0} ${yT+rr} Q ${x0} ${yT} ${x0+rr} ${yT} L ${x1-rr} ${yT} Q ${x1} ${yT} ${x1} ${yT+rr} L ${x1} ${yB} Z`});
+pin(cx,yB,1);
+el('line',{...DIM,x1:cx+8,y1:yP-4,x2:cx+60,y2:yP+8});label(cx+64,yP+12,'tip R 0.75','start');el('line',{x1:x0-20,y1:yB,x2:x1+20,y2:yB,stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'8 3 2 3'});
+label(x0-24,yB+4,'Z = 0','end','var(--muted)');
+el('line',{x1:cx,y1:yT-10,x2:cx,y2:yP+14,stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'8 3 2 3'});
+label(cx+6,yT-14,'+Z','start','var(--muted)');
+vdim(yT,yB,x1+40,'13.3',x1,1);
+vdim(yB,yP,x1+40,'8',cx+PIN_D/2*S,1);
+hdim(cx-PIN_D/2*S,cx+PIN_D/2*S,yP+26,'Ø 3',yP,yP);
+// edge radius leader
+el('line',{...DIM,x1:x0+4,y1:yT+3,x2:x0-26,y2:yT-20});
+label(x0-28,yT-24,'R 1.0 round, top edges','start');
+label(x0+10,yB-14,'spacer, printed (hatched)','start','var(--fg)');
+
+// ---------- PRINT POSE (Y-Z), flipped ----------
+const pc=790, bed=yP, wy=W*S;
+title(pc,yT-40,'Print pose (side view Y–Z)');
+const sx0=pc-wy/2, sx1=pc+wy/2, sTop=bed-H*S;
+el('path',{...OUT,d:`M ${sx0} ${sTop} L ${sx1} ${sTop} L ${sx1} ${bed-rr} Q ${sx1} ${bed} ${sx1-rr} ${bed} L ${sx0+rr} ${bed} Q ${sx0} ${bed} ${sx0} ${bed-rr} Z`});
+pin(pc,sTop,-1);
+el('line',{x1:sx0-30,y1:bed,x2:sx1+30,y2:bed,stroke:'var(--line)','stroke-width':2});
+label(sx0-34,bed+4,'bed Z = 0','end','var(--muted)');
+label(pc,bed+20,'rounded face on the bed','middle','var(--muted)');
+label(pc,sTop-PIN_H*S-8,'pin up, 21.3 total','middle');
+hdim(sx0,sx1,bed+40,'12');
+const rows=[['Spacer length (X), overall',L],['Spacer width (Y)',W],['Spacer height (Z)',H],['End radius (full semicircles)',END_R],
+['Top-edge round radius',EDGE_R],['Pin diameter',PIN_D],['Pin length (below the spacer)',PIN_H],['Pin tip round radius',TIP_R],['Pin position (X, Y)','0, 0 (spacer centre)'],['Total height incl. pin',H+PIN_H]];
+document.getElementById('t').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}${typeof r[1]==='number'?' mm':''}</td></tr>`).join('');
+</script>
